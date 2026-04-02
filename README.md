@@ -1,5 +1,4 @@
 # Multi-Quant Correlation Lab
-#### Video Demo: https://www.youtube.com/watch?v=aaxzYBlvMWk
 #### Description:
 
 This project is essentially the construction of a web application designed to create, execute, and evaluate both simple and multiple econometric models. At its core, the application allows users to define a dependent variable (the target asset or metric they want to explain) and select multiple explanatory independent variables that they believe influence the target. From there, the application fetches the required financial data, processes the complex statistical math behind the scenes, and displays a detailed, interactive report showing the results. This allows the user to act as a true quantitative analyst, interpreting how effective the model is and whether the variables truly have a statistically significant relationship.
