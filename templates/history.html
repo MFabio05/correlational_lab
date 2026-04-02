@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historial de Análisis</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Historial de Investigaciones</h1>
+        <a href="/" class="btn btn-primary">Volver al Inicio</a>
+    </div>
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Target</th>
+                        <th>Variables Independientes</th>
+                        <th>R²</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                    <tr>
+                        <td>{{ row.date }}</td>
+                        <td><strong>{{ row.target }}</strong></td>
+                        <td>{{ row.indep_list }}</td>
+                        <td>{{ row.r_squared }}</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="/view/{{ row.id }}" class="btn btn-info btn-sm text-white">Ver Reporte</a>
+                                <form action="/delete" method="post" onsubmit="return confirm('¿Borrar?');">
+                                    <input type="hidden" name="id">
+                                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
